@@ -1,9 +1,15 @@
 <!-- 由 scripts/sync-module-docs.mjs 自动生成；请修改官网源文档后重新同步。 -->
-<!-- source: src/content/docs/modules/publishing.md; sha256: 0a6dc4e04e78689271b4f42a478af9fbbd3fa194a2c46aec3d5f0d6ad0467243 -->
+<!-- source: src/content/docs/modules/publishing.md; sha256: f5771249225bfd531992fbd4df40139bb3d4541906b71d316e13e567a9b17b2f -->
 
 # 发布模组
 
-完成模组后，可以把完整文件上传到公开 GitHub 仓库，添加 `tarp-module` Topic，让玩家通过官网的「寻找模组」入口发现它。玩家可以从 Git 仓库导入，也可以下载你提供的 ZIP。官网入口跳转到 GitHub 搜索，Topic 由作者自行添加，不代表 TARP 审核或推荐。
+完成模组后，可以把完整文件上传到公开 GitHub 仓库，申请加入官网[模组库](/modules/)。玩家可以导入 GitHub Release 的 .tarp，也可以下载 ZIP。还可以添加 `tarp-module` Topic 供玩家搜索；添加 Topic 不会自动获得官网收录。
+
+## 从模板创建仓库
+
+打开 [joinTARP/module-template](https://github.com/joinTARP/module-template)，点击 **Use this template → Create a new repository**，选择所有者、仓库名和可见性。克隆新仓库后，按自己的故事修改 `module/module.json` 和示例《村口出发》，更新 README、许可证和素材署名。保留隐藏目录 `module/.types/`、打包脚本和工作流。
+
+模板仓库已有提交和远程地址，跳过下方空仓库初始化步骤。已有模组仓库也可以沿用原发布方式。模板支持 `module.json` 或 `module.toml`，只保留一个入口。
 
 ## 整理发布目录
 
@@ -25,7 +31,7 @@ river-crossing/
 
 `module/` 必须包含完整的配置、类型定义、内容文档和引用素材。只上传 `module.toml` 不能组成可用模组。文件格式见[模组结构](structure.md)，模组内阅读页的处理见[封面和阅读页](structure.md#加入封面和阅读页)。
 
-在模组信息中填写作者和版本，便于玩家辨认；`version` 只是展示信息，不会自动创建 Git 标签。公开前清除个人配置、API 密钥和测试存档，内部文件使用普通文件和目录；Git 导入不支持符号链接，也不会初始化 Git 子模块。
+在模组信息中填写作者和版本，便于玩家辨认。模板用 `version` 校验发布标签，修改版本号不会自动创建标签。公开前清除个人配置、API 密钥和测试存档，内部文件使用普通文件和目录；模组包只包含普通文件和目录，模板会拒绝符号链接和子模块。
 
 ## 校验并测试开局
 
@@ -64,6 +70,8 @@ git ls-files -- module/
 
 ## 上传到 GitHub
 
+### 将本地模组上传到空仓库
+
 1. 在 GitHub 点击 **New repository**，填写仓库名，例如 `river-crossing`，选择 **Public**。按下面命令上传本地文件时，创建一个空仓库，不预先生成 README 或许可证。
 2. 在本地准备上面的发布目录，写好 `README.md`，把完整模组放入 `module/`。
 3. 在发布目录执行下面的命令。把远程地址中的 `<你的账号>` 和仓库名替换为自己的值；推送时使用本机已配置的 GitHub 登录凭据。
@@ -96,7 +104,7 @@ git push origin main
 
 ### README 要写什么
 
-至少说明模组内容、使用条件、测试过的 TARP 版本，以及玩家导入时要填写的仓库地址、分支／标签，并说明模组内容位于固定的 `module/`。可以参考下面的模板，替换其中的示例值和占位文字：
+至少说明模组内容、使用条件、测试过的 TARP 版本，以及发行包的下载入口。可以参考下面的模板，替换其中的示例值和占位文字：
 
 ```markdown
 # 小河渡口
@@ -105,10 +113,8 @@ git push origin main
 
 ## 导入
 
-在 TARP 首页或模组库点击「导入模组」，选择「Git」：
-
-- 仓库地址：https://github.com/<你的账号>/river-crossing.git
-- 分支／标签：main
+从本仓库的 Releases 下载 .tarp 文件，并使用同版本 .sha256 核对下载。
+在 TARP 的「导入模组 → .tarp」选中该文件。
 
 测试使用的 TARP 版本：<填写实际测试版本>。
 
@@ -117,7 +123,15 @@ git push origin main
 <填写模组的使用条件、许可证及第三方素材来源；不同素材适用不同授权时分别说明。>
 ```
 
-分享的是仓库克隆地址，不要把 GitHub 的 `/tree/main/module` 页面地址当成仓库地址。应用保留完整仓库并固定读取 `module/`，无需填写子目录；仓库根目录不要再放另一份模组清单。
+## 申请官网收录
+
+通过官网仓库的 [GitHub Issue](https://github.com/joinTARP/web-site/issues/new) 申请收录，提交公开仓库地址、配置文件名、已公开的 Release 版本与 .tarp 的 SHA-256（如有）、测试过的 TARP 版本、开局测试情况，以及内容与素材授权说明。
+
+官网直接读取 `module/module.json` 或 `module/module.toml` 中的 `name`、`description`、`cover`、`system`、`author`、`version`、`tags`，不需要另写一份简介。`version` 是模组自身版本，测试过的 TARP 版本单独记录；不要将主持提示或剧情秘密写进公开简介。
+
+封面可以填写 HTTP(S) 图片地址，或模组内相对路径。相对路径会转换为同一 Git 提交中的原始文件地址，中文和空格自动编码；外部图片服务需要允许外链。没有封面或加载失败时显示文字占位。
+
+维护者核对发行包后同步展示信息。配置和相对封面取自 Release 标签指向的提交，一键导入固定到该版本和 SHA-256。没有登记发行包时，卡片提供收录提交的源码 ZIP。收录不等于试玩推荐，测试版本只记录实际验收结果。更新收录信息时可提交 Issue 或 PR。
 
 ## 添加发现标记
 
@@ -129,7 +143,15 @@ git push origin main
 
 保存后可以打开 [Topic 仓库搜索](https://github.com/search?q=topic%3Atarp-module&type=repositories)检查结果。未添加标记的仓库不会出现在这个搜索中；添加标记不会把文件上传到 TARP 官网。
 
-## 提供版本和 ZIP 下载
+## 发布固定版本
+
+### 使用模板自动打包
+
+模板会在 PR 和推送至 `main`、`develop`、`release/*`、`hotfix/*` 时验证打包与解压。工作流不会替你检查剧情或试玩开局。
+
+在仓库根目录运行 `bash scripts/package.sh` 可预检当前 **HEAD 提交**，未提交的修改不会进入包中。依赖见[模板说明](https://github.com/joinTARP/module-template#本地打包)。脚本将 `manifest.json`、`module/` 和 `LICENSE` 归档为 tar，用 Zstd 压缩，在 `dist/` 生成 `.tarp` 和 `.sha256`。GitHub 上的模组 ID 取自 `所有者/仓库名`。
+
+### 推送版本标签
 
 分支适合持续更新，正式交付建议提供指向已验收提交的版本标签，例如 `v0.1.0`。模组配置的 `version`、README 和 Release 说明应与这次内容一致；修改 `version` 不会创建标签，创建本地标签也不会自动发布到远程。
 
@@ -143,7 +165,21 @@ git push origin refs/tags/v0.1.0
 
 标签应指向包含完整模组和验收后修改内容的提交，不能靠未提交的本地文件补齐。只推送本次标签，不批量推送无关标签；已发布版本需要修正时，发布新版本，不覆盖已有标签。附注标签的用法见 [Git 官方文档](https://git-scm.com/docs/git-tag)。
 
-在 GitHub 的 **Releases → Draft a new release** 中选择这个标签，再填写标题和版本说明；也可以在那里创建标签，但要核对实际目标提交。分支若在验收后发生变化，不应直接把最新提交当作已验收版本。玩家从 Git 导入固定版本时，分支／标签填 `v0.1.0`，模组仍须放在 `module/` 中。Git 标签与 Release 分别管理，标签存在不代表 Release 已发布。
+使用模板时，推送标签会触发 GitHub Actions。标签须为 `vX.Y.Z`，与模组版本完全匹配，且提交已进入远端 `main` 历史。工作流成功后，在 **Releases** 核对对应版本的模组包和校验文件，无需重复创建 Release。
+
+### 验证并导入 .tarp
+
+从可信的 Release 下载同一版本的 .tarp 和 .sha256 文件，在下载目录核对校验值。下面的文件名按实际仓库和版本替换。
+
+```sh
+shasum -a 256 -c river-crossing-v0.1.0.tarp.sha256
+```
+
+校验成功后，在桌面端选择「导入模组 → .tarp」。应用会检查包的结构和版本。同一版本已有本地目录时会拒绝覆盖，新版本安装到单独的目录。
+
+### 手动发布和 ZIP 下载
+
+没有配置自动发布时，在 GitHub 的 **Releases → Draft a new release** 中选择这个标签，再填写标题和版本说明；也可以在那里创建标签，但要核对实际目标提交。分支若在验收后发生变化，不应直接把最新提交当作已验收版本。将通过验收的 .tarp 和 .sha256 作为附件上传。Git 标签与 Release 分别管理，记得将 Release 公开发布。
 
 也可以把 `module/` 的完整内容打成一个 ZIP，并作为 Release 附件上传，例如 `小河渡口-v0.1.0.zip`。打包时保留 `.types/` 和引用素材，可以直接打包模组内容，也可以保留一层模组文件夹；一份 ZIP 只放一个模组。大小和条目限制见[导入模组](../getting-started/first-adventure.md#导入模组)。
 
@@ -151,4 +187,4 @@ git push origin refs/tags/v0.1.0
 
 ## 从玩家角度验证
 
-开发者需要使用公开仓库地址、指定标签或实际下载的 ZIP，按[第一次冒险](../getting-started/first-adventure.md#导入模组)重新导入并创建测试冒险，确认玩家拿到的文件能够使用。可以在设置中切换到空的测试模组保存目录，避免同名目录导致重复导入失败。导入不会自动同步仓库后续提交；分支导入保留 Git 更新能力，可以在导入的仓库根目录手动执行 `git pull --ff-only`，操作见[手动更新 Git 模组](../getting-started/first-adventure.md#手动更新-git-模组)。发布后仍需用实际导入或更新后的文件创建新冒险验证。开发过程中也可以[同步已有冒险的模组](../getting-started/first-adventure.md#同步已有冒险的模组)，保留当前进度继续测试；已有冒险副本不会自动随源仓库更新。
+开发者需要使用实际下载的 .tarp 或 ZIP，按[第一次冒险](../getting-started/first-adventure.md#导入模组)重新导入并创建测试冒险，确认玩家拿到的文件能够使用。可以在设置中切换到空的测试模组保存目录。发布新版本后重复验证。开发过程中也可以[同步已有冒险的模组](../getting-started/first-adventure.md#同步已有冒险的模组)，保留当前进度继续测试。

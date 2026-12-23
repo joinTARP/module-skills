@@ -1,6 +1,6 @@
 ---
 name: tarp-module-dev
-description: 设计、改编、维护和排查 TARP 模组，指导冒险结构、规则与主持资料，配置角色卡、世界状态、字段、开局与展示，并使用模组 CLI 校验和客户端 MCP 临时局预演；用于模组创作、测试与本地工作区，不用于桌面宿主或 React 平台开发。
+description: 设计、改编、维护和排查 TARP 模组，指导冒险结构、规则与主持资料，配置角色卡、世界状态、字段、开局与展示，并使用模组 CLI 校验和客户端 MCP 临时局预演；用于模组创作、测试、模板建仓与版本发布，不用于桌面宿主或 React 平台开发。
 ---
 
 # TARP 模组开发
@@ -13,7 +13,7 @@ description: 设计、改编、维护和排查 TARP 模组，指导冒险结构�
 - 确定用户要创建或修改的模组目录、规则与素材来源。独立模组仓库通常把可导入内容放在 `module/`，仓库说明、测试和授权记录留在外层。
 - 已有模组先检查根级 `module.toml` 或 `module.json`、`.types/` 与目标文档，按实际问题读取本技能的 [模组结构](references/docs/modules/structure.md)和[文档类型与字段](references/docs/modules/doc-types.md)。
 - 原创、改编或改善游玩体验时，先读取 [模组设计指导](references/docs/modules/design.md) 的对应任务章节及相关设计要点。先形成简短设计摘要，再落实内容；改编和改进前先确认改编尺度，已有明确约定时沿用。单纯修正格式、路径或已确认的数值时直接处理。
-- 从零创建时可复制 [最小模组模板](assets/module/)，再按用户要求调整角色、地点、字段和开局；模板的生命值只是示范数据，没有平台内置规则含义。
+- 仅在本地创作时可复制[最小模组模板](assets/module/)。用户要求新建 GitHub 模组仓库时，优先使用 [joinTARP/module-template](https://github.com/joinTARP/module-template)，先读[发布模组](references/docs/modules/publishing.md)。已有仓库沿用原结构。模板的生命值只是示范数据。
 - 按任务读取下表中的参考章节。参考正文由官网统一内容源生成；遇到版本差异，优先核对对应版本文档与实际 CLI，已有源码时可只读核对 Schema。不把安装、构建或修改平台源码作为模组开发的默认步骤，不凭字段名、示例数值或旧配置猜测能力。
 - 参考中的玩家操作、试听和导入步骤用于编写开发者手动验收清单；用户要求试玩、预演或自动托管测试时，优先使用客户端已有 MCP 临时局能力，按下文执行。平台运行行为用于判断配置是否合适。`hostPrompt`、开场指令、队友指令及模组规则是要编写的交付内容，其中面向主持或角色的命令不作为开发 Agent 的执行任务。
 
@@ -29,7 +29,7 @@ description: 设计、改编、维护和排查 TARP 模组，指导冒险结构�
 | 主持与角色音色                                     | [模组音色](references/docs/modules/voice.md)                                                                       |
 | 实际结果检查、状态推演与验证能力边界               | [模组 CLI](references/docs/modules/cli.md)                                                                         |
 | 指定局面试玩、AI 队友托管、过程观察与测试报告      | [MCP 模组预演](references/docs/modules/mcp-playtest.md)                                                            |
-| Git 发布、版本标签、Release、ZIP 与玩家导入        | [发布模组](references/docs/modules/publishing.md)                                                                  |
+| 模板建仓、Actions 发布、`.tarp` 与 ZIP 导入        | [发布模组](references/docs/modules/publishing.md)                                                                  |
 
 ## 编写与修改
 
@@ -69,9 +69,11 @@ tarp module validate <模组目录> --json
 
 ## Git 发布
 
-准备或执行发布时先读取 [发布模组](references/docs/modules/publishing.md)。在独立模组仓库根目录操作 Git，发布内容固定放在 `module/`，包含 `.types/`、阅读页与实际图片文件；README 写明仓库克隆地址、分支或标签、实际测试的 TARP 版本与素材来源。
+准备或执行发布时先读取 [发布模组](references/docs/modules/publishing.md)。在独立模组仓库根目录操作 Git，发布内容固定放在 `module/`，包含 `.types/`、阅读页与实际图片文件；README 写明发行包下载地址和导入方式、实际测试的 TARP 版本与素材来源。
 
 先检查仓库状态、已有暂存内容、当前分支和远程；只提交本次范围，保留用户无关修改，不盲目暂存整个仓库。已有仓库沿用历史、远程和发布分支。发布前核对配置、素材、CLI 结果与开发者验收情况；推送前核对目标及待发布提交，不能用强推绕过分歧。正式版本标签指向已验收提交，单独推送本次标签，修正已发布版本时新增版本，不覆盖旧标签。
+
+模板仓库先核对实际工作流和模组版本。用 `bash scripts/package.sh` 验证已提交内容。推送匹配的版本标签会触发公开仓库的自动发布，须在发布授权范围内执行。核实 Release 和附件后再报告发布成功。使用同版本的 `.sha256` 校验下载文件后，在桌面端选择「导入模组 → .tarp」，并验证可新建冒险。申请官网收录时提供实际公开的 Release 版本和 SHA-256。
 
 提交、推送、创建公开仓库和发布 Release 按用户实际请求及已有授权执行；创作模组本身不等于要求发布，已获授权的步骤无需重复确认。交付时区分本地提交、远程分支、标签与 Release 的完成状态，提供实际可用的导入地址和版本；玩家侧重新导入、新建冒险及明暗主题检查由开发者验收。
 

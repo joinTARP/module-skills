@@ -8,7 +8,7 @@
 | ------------------------------------------- | ------------------------------------------------------------------------------------- |
 | [tarp-module-dev](tarp-module-dev/SKILL.md) | 设计、改编和改善模组体验，编写内容与配置，使用 Node.js CLI 校验，通过客户端 MCP 临时局预演并提供结果与验收清单。 |
 
-技能入口保持简短。模组设计与配置正文统一维护在官网的 `src/content/docs/`，通过同步脚本生成到 `tarp-module-dev/references/docs/`；[模组设计指导](tarp-module-dev/references/docs/modules/design.md) 等参考按任务读取。原创最小模板放在 `assets/module/`，技能不复制桌面应用或 CLI 实现。
+技能入口保持简短。模组设计与配置正文统一维护在官网的 `src/content/docs/`，通过同步脚本生成到 `tarp-module-dev/references/docs/`；[模组设计指导](tarp-module-dev/references/docs/modules/design.md) 等参考按任务读取。本地创作可直接复制[最小模组](tarp-module-dev/assets/module/)，新建 GitHub 仓库可使用带自动发布工作流的 [module-template](https://github.com/joinTARP/module-template)，技能不复制桌面应用或 CLI 实现。
 
 ## 安装与使用
 

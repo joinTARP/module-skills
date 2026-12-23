@@ -5,7 +5,7 @@
     {
       "source": "src/content/docs/getting-started/first-adventure.md",
       "output": "getting-started/first-adventure.md",
-      "sha256": "d06aac94ca68a59a8f4cec49a338fcadaba9e715a68f23e992d15fea5bc282e2"
+      "sha256": "5a27194e70b810a4cdf8e8893f16aa47a34db9418f9849f5c2e3a4fb5565ccbd"
     },
     {
       "source": "src/content/docs/getting-started/game-defaults.md",
@@ -15,7 +15,7 @@
     {
       "source": "src/content/docs/getting-started/introduction.md",
       "output": "getting-started/introduction.md",
-      "sha256": "68c02661f68b95cfd04fde469060d5790a391ce88eb877d92f27c95983e5711a"
+      "sha256": "20bdf457202916118d83d038dcb6b55baf9610e4324d01a73401161e2a2232a2"
     },
     {
       "source": "src/content/docs/getting-started/models.md",
@@ -30,12 +30,12 @@
     {
       "source": "src/content/docs/modules/cli.md",
       "output": "modules/cli.md",
-      "sha256": "a12fb4cf534289034c5e0cdfa23b5691abd84104d4721816cb9360063f1bdcc1"
+      "sha256": "a657708ae5611d0210f792f4126ceb9579e9b94b78c30800a4fd1995cabe8559"
     },
     {
       "source": "src/content/docs/modules/compute.md",
       "output": "modules/compute.md",
-      "sha256": "ddbc12bb111bea56877203322e3019ba3bc18820edfd1c8b4d28617ce521db1a"
+      "sha256": "ec3251f7a56a8b4dfba6b5840acaff61742c9498dc74ddec699dfbdd65ecd41b"
     },
     {
       "source": "src/content/docs/modules/design.md",
@@ -45,7 +45,7 @@
     {
       "source": "src/content/docs/modules/doc-types.md",
       "output": "modules/doc-types.md",
-      "sha256": "a8250f31c26513f5a71bb5800abf257eadcb0af3e64eb1c964ede7b73cbfae32"
+      "sha256": "e82641e947d3f138d29d208cfcfdeb7f26b44165d496274aaaa04ea35ed7e428"
     },
     {
       "source": "src/content/docs/modules/field-modeling.md",
@@ -60,12 +60,12 @@
     {
       "source": "src/content/docs/modules/images.md",
       "output": "modules/images.md",
-      "sha256": "abf723c6f8c53b447d03b4a1f6c7bf692d408b3d6210b9351a9872445c62c5b5"
+      "sha256": "00724bbc1c4fa023576c701fc715a109b42fd3dfbf1e27522e16e7bbf521f24a"
     },
     {
       "source": "src/content/docs/modules/layout.md",
       "output": "modules/layout.md",
-      "sha256": "acdc8287714afee40348e2bec314f20869f4d49479d4fabf3fe5dbe9467b52ab"
+      "sha256": "e0ef5eb127d8b781e5df0d0b802d6bc492132a6461f67c0aa50a576f7b993416"
     },
     {
       "source": "src/content/docs/modules/mcp-playtest.md",
@@ -75,7 +75,7 @@
     {
       "source": "src/content/docs/modules/publishing.md",
       "output": "modules/publishing.md",
-      "sha256": "0a6dc4e04e78689271b4f42a478af9fbbd3fa194a2c46aec3d5f0d6ad0467243"
+      "sha256": "f5771249225bfd531992fbd4df40139bb3d4541906b71d316e13e567a9b17b2f"
     },
     {
       "source": "src/content/docs/modules/state.md",
@@ -85,7 +85,7 @@
     {
       "source": "src/content/docs/modules/structure.md",
       "output": "modules/structure.md",
-      "sha256": "cae64a3724b64fd0e836f4bd907157c863d1024c2be0a6e0d9650e28b279f39c"
+      "sha256": "6b697d17817443b07c279056ee16b43099b860c38ce8b95065c5485d33192e30"
     },
     {
       "source": "src/content/docs/modules/voice.md",
@@ -95,12 +95,12 @@
     {
       "source": "src/content/docs/play/ai-host.md",
       "output": "play/ai-host.md",
-      "sha256": "adeb51fa14eb30e517a19af0311f89715e308e86c2581f853d15e9752fc0453f"
+      "sha256": "5186414e3db84e196ff423a7f5f4b930bdbf913db649937d7e1dd2d21532613e"
     },
     {
       "source": "src/content/docs/play/companions.md",
       "output": "play/companions.md",
-      "sha256": "3d5ad67429a5fc7b488873d7e114feae5d4216c8f8bd26b39d5bf4e08a6f35a1"
+      "sha256": "ae111eee24455970d43c7ff68b6427d101152b95c22c9598a667cc5923266ebb"
     },
     {
       "source": "src/content/docs/play/dice.md",
@@ -125,7 +125,7 @@
     {
       "source": "src/content/docs/reference/faq.md",
       "output": "reference/faq.md",
-      "sha256": "00fce3849e12a6bd77fec92d162683c4d1a03badd733e7b451c86f01b0aa3536"
+      "sha256": "26ddbffa158d1b4a27ce774c7d0a4a0c1bfb236a2081a7fa9c5807cdd759d3d1"
     }
   ]
 }
